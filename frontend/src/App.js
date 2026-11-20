@@ -3,10 +3,30 @@ import UploadForm from './components/UploadForm';
 import ResultDisplay from './components/ResultDisplay';
 import './App.css';
 
+const API_URL =
+  process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [slowLoad, setSlowLoad] = useState(false);
+
+  // The backend sleeps when idle (Render free tier), so the first read of
+  // the day can take over a minute while it wakes. Ping it as soon as the
+  // page loads so it is already warm by the time someone uploads, and
+  // keep pinging every 10 minutes while the page stays open so it does
+  // not fall asleep mid-session. This only warms it while someone has
+  // the page open — it cannot keep the server awake overnight with no
+  // visitors. /health is a cheap GET and is not rate-limited (the
+  // 10 req/IP per 15 min limit applies only to /api/interpret).
+  useEffect(() => {
+    const wakeBackend = () => {
+      fetch(`${API_URL}/health`).catch(() => {});
+    };
+    wakeBackend();
+    const keepAlive = setInterval(wakeBackend, 10 * 60 * 1000);
+    return () => clearInterval(keepAlive);
+  }, []);
 
   // The backend sleeps when idle (free hosting), so the first read of the
   // day can take a while. If loading runs long, say so — otherwise people
@@ -28,7 +48,6 @@ function App() {
       const formData = new FormData();
       formData.append('file', file);
 
-      const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
       const response = await fetch(`${API_URL}/api/interpret`, {
         method: 'POST',
         body: formData,
