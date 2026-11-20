@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from 'react';
 import './UploadForm.css';
 
 // Redaction step (images only): the user drags black boxes over anything
-// they don't want leaving their device — typically the name / patient ID
+// they don't want leaving their device, typically the name / patient ID
 // printed at the top of the report. The boxes are painted onto a canvas
 // in the browser and only the redacted image is uploaded, so the original
 // (with the name on it) never leaves the device. PDFs can't be edited
@@ -66,7 +66,7 @@ function UploadForm({ onUpload, loading }) {
       return;
     }
     if (file.type === 'application/pdf') {
-      // No in-browser redaction for PDFs — upload as-is.
+      // No in-browser redaction for PDFs, upload as-is.
       onUpload(file);
       return;
     }
@@ -113,7 +113,7 @@ function UploadForm({ onUpload, loading }) {
     const y = Math.min(drawing.y0, drawing.y1);
     const w = Math.abs(drawing.x1 - drawing.x0);
     const h = Math.abs(drawing.y1 - drawing.y0);
-    // Ignore accidental taps — a box has to cover something.
+    // Ignore accidental taps, a box has to cover something.
     if (w > 0.01 && h > 0.005) {
       setBoxes((prev) => [...prev, { x, y, w, h }]);
     }
@@ -152,7 +152,7 @@ function UploadForm({ onUpload, loading }) {
       canvas.toBlob(
         (blob) => {
           if (!blob) {
-            alert('Could not prepare the redacted image — please try again.');
+            alert('Could not prepare the redacted image, please try again.');
             return;
           }
           const redactedName = fileName.replace(/\.(png|jpe?g)$/i, '') + '-redacted.jpg';
@@ -163,7 +163,7 @@ function UploadForm({ onUpload, loading }) {
         0.92
       );
     };
-    img.onerror = () => alert('Could not read the image — please try again.');
+    img.onerror = () => alert('Could not read the image, please try again.');
     img.src = previewUrl;
   };
 
@@ -183,7 +183,7 @@ function UploadForm({ onUpload, loading }) {
       <div className="redact-container">
         <h3>Hide anything private first</h3>
         <p>
-          Drag over your name, ID or anything else you don&apos;t want shared —
+          Drag over your name, ID or anything else you don&apos;t want shared,
           it&apos;s blacked out on your device, before anything is uploaded.
           Tap a box to remove it.
         </p>
@@ -246,7 +246,7 @@ function UploadForm({ onUpload, loading }) {
           </button>
         </div>
         <p className="redact-note">
-          PDFs can&apos;t be blacked out here yet — if your report is a PDF,
+          PDFs can&apos;t be blacked out here yet, if your report is a PDF,
           upload a photo/screenshot of it instead to hide your name first.
         </p>
       </div>
@@ -273,7 +273,7 @@ function UploadForm({ onUpload, loading }) {
           <div className="upload-icon">📄</div>
           <h3>Drop your lab report here</h3>
           <p>or click to browse</p>
-          <small>PDF · JPEG · PNG — max 10MB</small>
+          <small>PDF · JPEG · PNG, max 10MB</small>
         </label>
       </form>
     </div>

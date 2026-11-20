@@ -16,7 +16,7 @@ function App() {
   // page loads so it is already warm by the time someone uploads, and
   // keep pinging every 10 minutes while the page stays open so it does
   // not fall asleep mid-session. This only warms it while someone has
-  // the page open — it cannot keep the server awake overnight with no
+  // the page open, it cannot keep the server awake overnight with no
   // visitors. /health is a cheap GET and is not rate-limited (the
   // 10 req/IP per 15 min limit applies only to /api/interpret).
   useEffect(() => {
@@ -29,7 +29,7 @@ function App() {
   }, []);
 
   // The backend sleeps when idle (free hosting), so the first read of the
-  // day can take a while. If loading runs long, say so — otherwise people
+  // day can take a while. If loading runs long, say so, otherwise people
   // assume the app is broken and leave.
   useEffect(() => {
     if (!loading) {
@@ -67,12 +67,12 @@ function App() {
       setResult(data);
     } catch (error) {
       // A network-level failure (server unreachable, connection dropped)
-      // lands here with a browser message like "Failed to fetch" — replace
+      // lands here with a browser message like "Failed to fetch", replace
       // it with something a person can act on.
       const isNetworkError = error instanceof TypeError;
       setResult({
         error: isNetworkError
-          ? 'Could not reach the server. It may be waking up — wait a few seconds and try again.'
+          ? 'Could not reach the server. It may be waking up, wait a few seconds and try again.'
           : error.message,
       });
     } finally {
@@ -111,7 +111,7 @@ function App() {
             </div>
             {slowLoad && (
               <p className="loading-note">
-                Still working — the first read of the day can take up to a
+                Still working, the first read of the day can take up to a
                 minute while the server wakes up.
               </p>
             )}
@@ -123,7 +123,7 @@ function App() {
       <footer className="app-footer">
         <p>
           VitalScope explains lab results in plain language. It is not medical
-          advice and does not replace your doctor — always discuss your
+          advice and does not replace your doctor, always discuss your
           results with a healthcare professional.
         </p>
       </footer>

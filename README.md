@@ -1,10 +1,10 @@
-# VitalScope — Lab Results Interpreter
+# VitalScope, Lab Results Interpreter
 
 A health app that interprets lab test results using AI. Upload your lab report (PDF or image), and the app extracts every test value, flags what's normal or abnormal against its reference range, and explains abnormal results in plain language.
 
 **Live demo:** https://vitalscope.netlify.app
 
-> ⚠️ VitalScope explains results — it is not medical advice and does not replace a doctor.
+> ⚠️ VitalScope explains results, it is not medical advice and does not replace a doctor.
 
 ## Project Structure
 
@@ -96,7 +96,7 @@ If the upload isn't a lab report, or no test values can be read, the API returns
 
 ## How it works
 
-- The uploaded file is sent (in memory only — nothing is stored) to Google's Gemini vision model with a strict extraction prompt.
+- The uploaded file is sent (in memory only, nothing is stored) to Google's Gemini vision model with a strict extraction prompt.
 - The model returns structured JSON: every value, its reference range, a normal/abnormal call, and a one-line explanation for abnormal values only.
 - Transient Gemini errors (503/429) are retried automatically with a short backoff; other failures map to friendly error messages.
 

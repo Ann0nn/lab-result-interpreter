@@ -8,7 +8,7 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Render (and most hosts) sit behind a proxy — trust the first proxy hop so
+// Render (and most hosts) sit behind a proxy, trust the first proxy hop so
 // req.ip is the real visitor's IP, not the proxy's. The rate limiter below
 // keys on req.ip; without this, every visitor would share one bucket.
 app.set('trust proxy', 1);
@@ -99,9 +99,9 @@ app.post('/api/interpret', interpretRateLimit, upload.single('file'), async (req
 
 2. If it IS a lab report, extract every test value you can find (name, result, unit, reference/normal range).
 3. For each value, determine if it's "normal" or "abnormal" based on the reference range.
-4. For ABNORMAL values only, add a one-sentence (max 20 words) plain-language explanation. Leave "explanation" as an empty string for normal values — don't explain what's already fine.
+4. For ABNORMAL values only, add a one-sentence (max 20 words) plain-language explanation. Leave "explanation" as an empty string for normal values, don't explain what's already fine.
 5. Give at most 3 short, general health tips (max 15 words each).
-6. Flag only genuinely critical/dangerous values needing urgent attention — empty array if none.
+6. Flag only genuinely critical/dangerous values needing urgent attention, empty array if none.
 
 Be concise everywhere. No filler, no repeated caveats, no long intros.
 
@@ -126,12 +126,12 @@ Respond ONLY with valid JSON, no markdown formatting, no backticks, in this exac
       model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
       generationConfig: {
         thinkingConfig: {
-          thinkingLevel: 'LOW', // this task is extraction, not deep reasoning — cuts latency significantly
+          thinkingLevel: 'LOW', // this task is extraction, not deep reasoning, cuts latency significantly
         },
       },
     });
 
-    // Gemini occasionally returns 503 "high demand" errors that are transient —
+    // Gemini occasionally returns 503 "high demand" errors that are transient,
     // retry a couple times with a short backoff before giving up.
     const contentParts = [
       {
@@ -211,7 +211,7 @@ Respond ONLY with valid JSON, no markdown formatting, no backticks, in this exac
     }
     if (status === 503) {
       return res.status(503).json({
-        error: "The AI service is under heavy load right now. We retried a few times — please try again in a minute.",
+        error: "The AI service is under heavy load right now. We retried a few times, please try again in a minute.",
       });
     }
     if (error.message?.toLowerCase().includes('fetch failed') || error.code === 'ENOTFOUND') {
