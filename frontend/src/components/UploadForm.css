@@ -8,20 +8,20 @@
   padding: 2.5rem 2rem;
   text-align: center;
   background: #ffffff;
-  box-shadow: 0 8px 30px rgba(11, 17, 32, 0.06);
+  box-shadow: 0 8px 30px rgba(67, 74, 84, 0.08);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   cursor: pointer;
 }
 
 .upload-form:hover {
   border-color: var(--indigo);
-  box-shadow: 0 12px 36px rgba(61, 90, 255, 0.12);
+  box-shadow: 0 12px 36px rgba(255, 153, 0, 0.16);
 }
 
 .upload-form.active {
-  border-color: var(--mint);
-  background: #f0fdf9;
-  box-shadow: 0 0 0 4px rgba(0, 217, 163, 0.15);
+  border-color: var(--teal);
+  background: #eaf9fb;
+  box-shadow: 0 0 0 4px rgba(57, 201, 212, 0.18);
   transform: scale(1.01);
 }
 
@@ -39,7 +39,7 @@
   height: 52px;
   margin: 0 auto 1.1rem;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--indigo), var(--mint));
+  background: linear-gradient(135deg, #ff9900, #ffad33);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +48,7 @@
 
 .upload-label h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 0.4rem;
   font-size: 1.2rem;
@@ -62,7 +62,7 @@
 
 .upload-label small {
   font-family: var(--font-mono);
-  color: #9aa2b8;
+  color: #8e9298;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
@@ -83,14 +83,14 @@
   background: #ffffff;
   border: 1px solid var(--border-soft);
   border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(11, 17, 32, 0.06);
+  box-shadow: 0 8px 30px rgba(67, 74, 84, 0.08);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
 .redact-container h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.15rem;
   margin-bottom: 0.4rem;
 }
@@ -164,7 +164,7 @@
   border: none;
   padding: 0;
   font: inherit;
-  color: var(--indigo);
+  color: var(--orange-dark);
   cursor: pointer;
   text-decoration: underline;
 }
